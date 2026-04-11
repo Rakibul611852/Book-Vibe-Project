@@ -1,5 +1,6 @@
-import React, {createContext, useState} from 'react'
+import React, {createContext, useEffect, useState} from 'react'
 import { toast } from 'react-toastify';
+import { addReadListToLocalDB, getAllReadListFromLocalDB } from '../utils/localDB';
 
 export const BookContext = createContext();
 
@@ -8,8 +9,14 @@ export const BookContext = createContext();
 
 
               
-    const [readList, setReadList]= useState([]);
+    const [readList, setReadList]= useState(()=> getAllReadListFromLocalDB());
     const [wishList, setWishList]= useState([]);
+
+    // useEffect (()=>{
+    //    const getReadListFromLocalDB = getAllReadListFromLocalDB();
+    //    console.log(getReadListFromLocalDB, "getReadListFromLocalDB")
+    //    setReadList(getReadListFromLocalDB);
+    // }, []);
 
      const handleMarkAsRead = (currentBook) => {
         // step 1 : store book id or store book object
@@ -18,6 +25,8 @@ export const BookContext = createContext();
         // step 4 : If the book is already exist  then show a alert ar toast 
         // step 5 : if not then add the book in the array or collection 
         
+       addReadListToLocalDB(currentBook);
+
         const isExistBook = readList.find( 
             (book) =>book.bookId === currentBook.bookId,
         );
