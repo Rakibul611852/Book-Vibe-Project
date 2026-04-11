@@ -61,7 +61,7 @@ if(isExistInReadList) {
         }
 
 
-        console.log(currentBook, storedBooks, "book");
+        console.log(currentBook, wishList, "book");
      };
 
 
